@@ -1,9 +1,8 @@
 
-import { SITE_URL } from "@/lib/site";
 
 export const BASE_URL = "https://cryptonestnews.com"
 
-export const API_URL = process.env.NEWS_API_URL?.replace(/\/+$/, "");
+export const API_URL = "https://www.crytponews.fun"
 
 export const STATIC_PAGES = [
   "/",
