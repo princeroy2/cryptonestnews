@@ -1,0 +1,444 @@
+[
+  {
+    "slug": "what-is-cryptocurrency",
+    "title": "What is cryptocurrency? A plain-language introduction",
+    "excerpt": "A cryptocurrency is a digital asset recorded on a shared ledger that anyone can verify and no single company controls. Here is what that means in practice.",
+    "category": "learn",
+    "kind": "explainer",
+    "tags": [
+      "Crypto basics",
+      "Explainer",
+      "Wallets"
+    ],
+    "author": "CryptoNestNews Learn Desk",
+    "author_role": "Explainer series",
+    "published_at": "2026-11-16T06:00:00Z",
+    "reading_minutes": 7,
+    "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1400&q=70",
+    "image_alt": "An abstract blue digital network graphic",
+    "sources": [
+      "CryptoNestNews explainer series",
+      "Bitcoin and Ethereum protocol documentation"
+    ],
+    "content": "A cryptocurrency is money that exists only as entries on a shared digital ledger. There is no vault and no central bank account holding your balance. Instead, thousands of computers keep an identical copy of the same record, and the software decides who owns what.\n\nThat one design choice explains most of what follows: why crypto moves across borders in minutes, why a lost password can be permanent, and why the price can move so violently in a single week.\n\n## What actually happens when you buy\n\nWhen you buy bitcoin on an exchange, the exchange records a balance in its own database. You own a number on their ledger, not a key on the public network. It works like a brokerage account, and it carries the same counterparty question: what happens if the platform fails?\n\nMoving the asset out to a wallet you control changes the relationship. The exchange broadcasts a transaction to the network, validators confirm it, and the public ledger now says the coins sit at an address that only your key can spend. That is self-custody, and it is the version of crypto the industry is actually talking about.\n\n## Why anyone assigns it value\n\n> Crypto assets are not backed by a government or a company balance sheet. Their price comes from demand, from scarcity rules the software enforces, and from the credibility of the network that runs them.\n\nBitcoin has a fixed supply written into code and a network that has survived repeated attempts to change it. Ether is required to pay for computation on Ethereum, so demand for using the network feeds demand for the asset. Both arguments are about scarcity and utility, not cash flow, which is why valuation models borrowed from equities fit badly.\n\n## Where the risks sit\n\n- Price volatility: a 30 percent move in a month is ordinary for this asset class, in both directions.\n- Custody risk: if you hold your own keys and lose them, no support line can restore access.\n- Counterparty risk: an exchange or lending platform can fail, freeze withdrawals or be hacked.\n- Regulatory risk: licensing, tax and reporting rules are still being written in most jurisdictions.\n\n## How to start without getting hurt\n\nStart with an amount you would be comfortable losing entirely, learn how the asset is stored before you buy it, and decide in advance how you will prove ownership. Read the mechanism, not the price prediction.\n\nNone of this is investment advice, and CryptoNestNews does not publish price targets. The point of this guide is narrower: once you see that a cryptocurrency is a ledger plus a rulebook, most headlines become readable."
+  },
+  {
+    "slug": "what-is-bitcoin",
+    "title": "What is Bitcoin, and why does it have value?",
+    "excerpt": "Bitcoin is a fixed-supply digital asset secured by mining. Its price rests on scarcity, network security and demand, not on a company or a government.",
+    "category": "learn",
+    "kind": "explainer",
+    "tags": [
+      "Bitcoin",
+      "Explainer",
+      "Crypto basics"
+    ],
+    "author": "CryptoNestNews Learn Desk",
+    "author_role": "Explainer series",
+    "published_at": "2026-11-22T06:00:00Z",
+    "reading_minutes": 8,
+    "image": "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1400&q=70",
+    "image_alt": "A physical bitcoin token resting on a dark reflective surface",
+    "sources": [
+      "CryptoNestNews explainer series",
+      "Bitcoin protocol documentation"
+    ],
+    "content": "Bitcoin is the first cryptocurrency that worked at scale, and it is still the simplest one to explain. It is a public ledger of balances, maintained by competing miners, with a rule that caps the total number of coins that will ever exist.\n\n## A ledger with a hard cap\n\nThe network issues new bitcoin as a reward for the work that secures it. That reward halves roughly every four years, a schedule called the halving, and the total supply stops at 21 million coins. Nobody can vote to issue more, because doing so would require convincing most of the network to run different software, and the economic incentive to do that is weak.\n\nScarcity on its own is not a price. A limited supply of something nobody wants is worth nothing. What bitcoin adds is a credible promise that the limit will not be changed, plus a market that treats that promise as useful.\n\n## What mining actually secures\n\nMiners spend real electricity to compete for the right to add the next block of transactions. The winner is paid in new coins and fees. To rewrite history, an attacker would need to redo that work faster than everyone else combined, which gets more expensive as the network grows.\n\n> The cost of attacking Bitcoin is the security budget. Miners are paid to make the ledger expensive to falsify.\n\nThat is the trade-off at the centre of most bitcoin debates: the network spends a great deal of energy to make its record difficult to alter. Supporters call it the price of credible neutrality; critics call it waste. Both descriptions point at the same mechanism.\n\n## Why the price is what it is\n\nBitcoin has no cash flow, no management team and no dividend. Its price is set by how much of it buyers want against how much holders are willing to sell, in a market that never closes. Three things tend to move that balance:\n\n- Demand for a scarce asset outside any single government's control.\n- Access: spot funds, retirement platforms and custody services widen who can buy.\n- Liquidity conditions: when borrowing gets expensive, leveraged positions get closed first.\n\n## The honest arguments on both sides\n\nSupporters argue that a monetary asset with a fixed supply and no issuer is useful to anyone who distrusts their local currency or banking system. Critics argue that volatility makes it a poor unit of account, that energy use is high, and that much of the demand is speculative.\n\nBoth arguments are legitimate, and neither settles the question. What you can do is read flows and structure instead of predictions: who is buying, with what time horizon, and with how much leverage."
+  },
+  {
+    "slug": "what-is-a-blockchain",
+    "title": "What is a blockchain? The shared ledger, explained",
+    "excerpt": "A blockchain is a database that many independent operators maintain together, with rules that make changing old entries expensive. That is the whole idea.",
+    "category": "learn",
+    "kind": "explainer",
+    "tags": [
+      "Blockchain",
+      "Explainer",
+      "Crypto basics"
+    ],
+    "author": "CryptoNestNews Learn Desk",
+    "author_role": "Explainer series",
+    "published_at": "2026-11-28T06:00:00Z",
+    "reading_minutes": 6,
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=70",
+    "image_alt": "A dark server room lit by blue lights",
+    "sources": [
+      "CryptoNestNews explainer series",
+      "Public network documentation"
+    ],
+    "content": "A blockchain is a database with two unusual properties: many independent operators keep a copy, and the rules make altering past entries expensive. Everything else in crypto, from tokens to lending markets, is built on top of that.\n\n## One ledger, many keepers\n\nA bank keeps its ledger on its own servers. If the bank changes a balance, you find out later, if at all. A blockchain is kept by a network of operators who each hold a full copy and check every new entry against the same rules. If one operator changes its copy, the others reject it.\n\nThat is what people mean when they say a blockchain is trustless. It is not that nobody is trusted; it is that you do not have to trust any single party to know what the record says.\n\n## Why blocks and hashes matter\n\nTransactions are grouped into blocks, and each block carries a fingerprint of the block before it. Change one old transaction and every later fingerprint stops matching, which is immediately visible to every node. To make a rewritten history stick, an attacker needs to outpace the honest network, and that is the expensive part.\n\n## What blockchains are good for\n\n- Moving value without an intermediary that can freeze it.\n- Recording ownership of an asset in a way anyone can audit.\n- Running shared software where the rules cannot be quietly changed by one operator.\n- Coordinating participants who do not trust each other, such as lending pools.\n\n## Where the limits are\n\n- Speed and cost: every node repeats the work, which is slower than a single database.\n- Privacy: public ledgers are pseudonymous, not anonymous, and are easy to analyse.\n- Governance: the rules are only as credible as the group willing to defend them.\n- Complexity: mistakes in the software are permanent, and users often bear the cost.\n\nA useful way to hold all of this: a blockchain is a slow, expensive database that is very hard to lie to. That is a bad trade for a shopping list and a good one for a market that runs without a central operator."
+  },
+  {
+    "slug": "what-is-a-stablecoin",
+    "title": "What is a stablecoin, and what actually keeps it stable?",
+    "excerpt": "Stablecoins are tokens designed to hold a fixed value, usually one dollar. The design of the reserve behind them decides whether that promise holds.",
+    "category": "learn",
+    "kind": "explainer",
+    "tags": [
+      "Stablecoins",
+      "DeFi",
+      "Explainer"
+    ],
+    "author": "CryptoNestNews Learn Desk",
+    "author_role": "Explainer series",
+    "published_at": "2026-12-02T06:00:00Z",
+    "reading_minutes": 7,
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=70",
+    "image_alt": "Financial data charts on a dark monitor",
+    "sources": [
+      "CryptoNestNews explainer series",
+      "Public issuer reserve reports"
+    ],
+    "content": "A stablecoin is a token built to hold a steady value, almost always one US dollar. It exists because crypto markets need a unit of account that does not move 5 percent while you are deciding what to do.\n\nThe token itself is easy to create. The hard part is the promise behind it, and that promise is the whole product.\n\n## Three ways to hold a dollar onchain\n\n- Fiat-backed: an issuer holds dollars, treasury bills or bank deposits and issues one token per dollar. Trust rests on the issuer and on the quality of its reserves.\n- Crypto-backed: a smart contract holds more crypto than the tokens it issues, so a fall in collateral does not immediately break the peg. Capital efficiency is poor by design.\n- Algorithmic: supply is managed by code and incentives rather than reserves. These designs have failed repeatedly in stress, and the failures were fast.\n\n## The reserve is the product\n\n> A stablecoin is only as strong as what stands behind it and who can check. A peg is a claim, not a fact.\n\nWhen a fiat-backed issuer publishes attested reserves, read what is actually held: cash at a bank, short-dated government debt, or commercial paper from a company that might struggle in a crisis. The difference matters most on the day everyone wants out at once.\n\n## Why they matter for crypto markets\n\nStablecoins are the settlement layer for most trading. They are how traders park risk, how lending markets price borrowing, and how money moves between exchanges without touching a bank. Growth in stablecoin supply is one of the clearest signals that new capital is entering the market.\n\nThey also matter outside trading. In countries with unstable currencies, dollar tokens are a practical way to hold savings, and that use is now a bigger part of demand than speculation.\n\n## What to check before you use one\n\n- Who issues it, and what exactly backs it?\n- How often are reserves attested, and by whom?\n- Can the issuer freeze your tokens, and under what conditions?\n- How deep is secondary liquidity if the peg slips?\n\nNone of that requires a view on price. It is the same diligence you would apply to any deposit account, applied to a claim that has no deposit insurance behind it."
+  },
+  {
+    "slug": "crypto-wallets-explained",
+    "title": "Crypto wallets explained: keys, seed phrases and custody",
+    "excerpt": "A wallet does not hold coins. It holds the keys that prove you can move them, which is why backup and custody decisions matter more than brand.",
+    "category": "learn",
+    "kind": "explainer",
+    "tags": [
+      "Wallets",
+      "Security",
+      "Explainer"
+    ],
+    "author": "CryptoNestNews Learn Desk",
+    "author_role": "Explainer series",
+    "published_at": "2026-12-06T06:00:00Z",
+    "reading_minutes": 6,
+    "image": "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1400&q=70",
+    "image_alt": "Code on a laptop screen in low light",
+    "sources": [
+      "CryptoNestNews explainer series",
+      "Public wallet security guidance"
+    ],
+    "content": "The word wallet is misleading. Nothing is stored inside it. A wallet holds the private keys that let you sign transactions, while the balances themselves live on the public ledger.\n\nThat distinction explains every custody story you will read. Whoever holds the keys controls the asset, regardless of what an app screen shows.\n\n## What a wallet really stores\n\nA private key is a long number. From it, software derives the addresses you can spend from. Sign a transaction with the key and the network accepts the transfer; lose the key and the network has no way to know the asset was ever yours.\n\nModern wallets hide this behind a seed phrase: twelve or twenty-four words that regenerate every key in the wallet. The phrase is the wallet. Treat any screenshot of it as a copy of your money.\n\n## Custodial versus self-custody\n\nOn an exchange, the platform holds the keys and you hold a claim. That is convenient, familiar, and exposed to the platform's failures. In self-custody, you hold the keys and there is no support desk. That is the trade: you remove counterparty risk and take on operational risk.\n\n> Most people end up using both: a small hot wallet for daily use, and either self-custody or a regulated custodian for savings.\n\n## The mistakes that cost the most\n\n- Storing a seed phrase in a photo, a cloud note or an email draft.\n- Typing a seed phrase into a website that asks for it. No legitimate support team ever needs it.\n- Keeping the only backup in one place, in one format, with no plan for a house move or a death in the family.\n- Signing transactions without reading what they approve, especially unlimited token approvals.\n\n## A practical checklist\n\nWrite the phrase on paper or metal, store it somewhere physically secure, and test recovery with a small amount before moving anything large. Separate long-term holdings from the wallet you connect to apps. Review approvals periodically, and assume any unsolicited message offering help is an attempt to steal your keys.\n\nCustody is a decision you make once and then live with. Make it deliberately."
+  },
+  {
+    "slug": "bitcoin-etf-demand-turns-structural",
+    "title": "Bitcoin ETF demand returns, and this time it looks structural",
+    "excerpt": "A third consecutive week of net creations has desks rethinking whether spot bitcoin funds are a trade to be timed or a line item to be held.",
+    "category": "bitcoin",
+    "tags": [
+      "Bitcoin ETFs",
+      "Institutional",
+      "Market structure"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Markets desk",
+    "published_at": "2026-12-09T06:40:00Z",
+    "reading_minutes": 6,
+    "featured": true,
+    "trending_rank": 1,
+    "image": "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1400&q=70",
+    "image_alt": "A physical bitcoin token resting on a dark reflective surface",
+    "sources": [
+      "CryptoNestNews research notes",
+      "Public fund filings"
+    ],
+    "content": "For most of the past year, flows into spot bitcoin funds were read as a sentiment signal: a proxy for whether the trade was crowded. That reading is changing.\n\n## From trade to allocation\nSpot funds have now recorded a third consecutive week of net creations, and the composition of that demand matters more than the headline number. Allocators who described the asset as a tactical position a year ago increasingly describe a strategic weight, with rebalancing bands replacing entry timing.\n\n> The question is no longer whether the allocation exists. It is how it gets sized, and who signs off on the size.\n\nThe plumbing around those flows has matured alongside them. Custody arrangements that once needed a committee to approve now sit inside existing operational frameworks, and the conversation has moved from custody risk to collateral efficiency.\n\n## What to watch next\nThree variables decide whether the bid is durable: the pace of new issuance, the behaviour of long-term holders, and whether spot demand can be absorbed without a widening premium. Watch the basis between spot and futures before watching the headline, because the basis tells you whether the buyer is patient or leveraged."
+  },
+  {
+    "slug": "ethereum-staking-yield-compression",
+    "title": "Ethereum staking yields compress as the validator queue rebuilds",
+    "excerpt": "Staking demand has returned faster than new validators can be activated, and the yield curve inside Ethereum is starting to say so.",
+    "category": "ethereum",
+    "tags": [
+      "Ethereum",
+      "Staking",
+      "Validators"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Protocols desk",
+    "published_at": "2026-12-09T09:15:00Z",
+    "reading_minutes": 5,
+    "featured": true,
+    "trending_rank": 2,
+    "image": "https://images.unsplash.com/photo-1622630998477-20aa696ecb05?auto=format&fit=crop&w=1400&q=70",
+    "image_alt": "Ethereum coins arranged on a dark background",
+    "sources": [
+      "CryptoNestNews research notes",
+      "Public validator data"
+    ],
+    "content": "Ethereum staking has always been a queue business. Capital enters slowly, leaves slowly, and the queue itself is the most honest sentiment indicator the network publishes.\n\n## The queue is the signal\nWhen the entry queue lengthens, new validators are competing to lock capital at current issuance. When it clears and the exit queue builds, the marginal staker has found something more attractive. Over the past quarter the direction changed twice.\n\n## What compression means\nRising participation pushes the network's yield curve lower for everyone already staked. Operators with expensive infrastructure feel that first, because their margin is the thinnest. Watch the spread between liquid staking tokens and spot ether: it widens when the queue is long and closes when it clears.\n\n> Yield is a price for patience. When patience gets cheap, the queue gets long.\n\n## What to watch next\nThe next move belongs to restaking flows. If capital keeps compounding into shared security, the effective yield for plain staking keeps drifting down and the queue stays busy."
+  },
+  {
+    "slug": "ethereum-staking-queue-rebuilds",
+    "title": "Ethereum staking yields compress as restaking absorbs the supply",
+    "excerpt": "More ether is being staked than is being withdrawn, and the yield curve is doing the talking for the whole sector.",
+    "category": "ethereum",
+    "tags": [
+      "Ethereum",
+      "Staking",
+      "Yield"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Markets desk",
+    "published_at": "2026-12-08T11:15:00Z",
+    "reading_minutes": 5,
+    "featured": true,
+    "trending_rank": 2,
+    "image": "https://images.unsplash.com/photo-1622630998477-20aa696ecb05?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "A cluster of ethereum coins on a dark background",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "Ethereum's staking market has spent two years learning to live with a low yield. It is now learning what happens when that yield falls further.\n\n## The queue tells the story\nValidator entries have outpaced exits for several consecutive periods, which mechanically pushes the network's participation rate higher and the headline yield lower. The interesting detail is who is entering: not new capital, mostly capital that was already onchain and is now compounding.\n\n## Where the yield goes\nRestaking has become the default destination for new stake. Operators route the same capital into shared security and take a second stream of rewards, which keeps their blended return above the plain staking rate. That works until the risk budget binds.\n\n> Every extra basis point of yield is a claim on somebody else's risk.\n\n## What to watch next\nWatch the spread between liquid staking tokens and spot ether, and watch whether the validator entry queue starts to clear. A clearing queue with rising restaking share would be the first sign that the trade is crowded."
+  },
+  {
+    "slug": "solana-liquidity-shifts-toward-majors",
+    "title": "Solana liquidity shifts toward the majors as traders consolidate",
+    "excerpt": "Liquidity across the altcoin market is concentrating in fewer names, and the long tail is paying for it in spreads.",
+    "category": "altcoins",
+    "tags": [
+      "Solana",
+      "Liquidity",
+      "Altcoins"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Markets desk",
+    "published_at": "2026-12-08T08:05:00Z",
+    "reading_minutes": 4,
+    "featured": false,
+    "trending_rank": 4,
+    "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "Abstract blue digital network graphic",
+    "sources": [
+      "CryptoNestNews research notes",
+      "Public exchange data"
+    ],
+    "content": "The altcoin market has spent this cycle becoming less of a market and more of a hierarchy.\n\n## Depth moves to the top\nOrder book depth across the largest altcoins has been rebuilt faster than depth in the long tail, and the gap shows up in spreads. Traders pay more to move size in smaller names, which makes them worse instruments for the strategy that made them popular.\n\n## Where the flow goes instead\nSolana has been the clearest beneficiary of that concentration: activity and liquidity both moved toward the venues where execution is cheapest. That is a market structure story more than a narrative story.\n\n> A market that is expensive to trade stops being a market for anyone but the largest holders.\n\n## What to watch next\nWatch the spread between the top five altcoins and the rest. If that spread keeps widening, the long tail keeps losing its ability to price discovery on its own."
+  },
+  {
+    "slug": "defi-lending-risk-repriced",
+    "title": "DeFi lending desks reprice risk after a quiet quarter",
+    "excerpt": "Utilisation has fallen across the largest lending markets, and the rates that follow it are starting to look ordinary again.",
+    "category": "defi",
+    "tags": [
+      "DeFi",
+      "Lending",
+      "Stablecoins"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "DeFi desk",
+    "published_at": "2026-12-08T08:05:00Z",
+    "reading_minutes": 5,
+    "featured": false,
+    "trending_rank": 4,
+    "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "Abstract representation of a blockchain network",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "Lending markets spent the last two years learning to price tail risk. This quarter they are learning to price boredom.\n\n## Utilisation comes down\nBorrow demand has cooled across the largest money markets while deposits kept arriving, which pushed utilisation down and borrowing rates with it. Lower rates are good for borrowers and bad for the governance tokens that price the spread.\n\n## The stablecoin question\nMost of the supply in these markets is stablecoin supply, so the health of the lending market is really a question about stablecoin confidence. When confidence is high, supply arrives and rates fall. When it cracks, supply leaves and rates spike.\n\n> The rate is the price of trust in the stablecoin, not the price of the collateral.\n\n## What to watch next\nWatch stablecoin supply across the largest markets and the collateral mix behind the largest positions. A market that is funded by one stablecoin is a market with one point of failure."
+  },
+  {
+    "slug": "rollup-fees-compress-again",
+    "title": "Rollup fees compress again as blob capacity expands",
+    "excerpt": "Cheaper data availability has moved the cost of settling on a rollup down again, and the economics of the sector are following.",
+    "category": "blockchain",
+    "tags": [
+      "Layer 2",
+      "Rollups",
+      "Infrastructure"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Infrastructure desk",
+    "published_at": "2026-12-07T15:30:00Z",
+    "reading_minutes": 4,
+    "featured": false,
+    "trending_rank": 5,
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "A globe covered in a network of illuminated connections",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "The cost of posting data to a settlement layer has always set the floor for rollup fees. That floor moved again.\n\n## Cheaper data, cheaper blockspace\nExpanded blob capacity lowered the price of posting data, and rollup operators passed most of the reduction through to users. Fees on the largest networks are now low enough that the marginal user no longer thinks about them.\n\n## Who captures the savings\nSequencers capture the difference between the fee they charge and the cost they pay, which is why fee compression is a margin story for the operator and a growth story for the application. Applications with thin margins are the ones that notice.\n\n> When blockspace stops being scarce, the business moves up the stack.\n\n## What to watch next\nWatch sequencer revenue and watch which applications start subsidising transactions. The network that pays users to transact is the network that is buying market share."
+  },
+  {
+    "slug": "nft-market-resets-around-collectors",
+    "title": "The NFT market resets around collectors, not traders",
+    "excerpt": "Volumes have thinned, but the collectors who stayed are holding longer and paying more attention to provenance.",
+    "category": "nft",
+    "tags": [
+      "NFT",
+      "Collectibles",
+      "Marketplaces"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Digital assets desk",
+    "published_at": "2026-12-07T09:20:00Z",
+    "reading_minutes": 4,
+    "featured": false,
+    "trending_rank": 7,
+    "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "Colourful abstract digital artwork",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "The trading volume left the market two cycles ago. What stayed is a smaller, slower and more deliberate collector base.\n\n## Provenance over price\nBids now cluster around collections with documented history, and the spread between a verified piece and an unverified one has widened. Marketplaces have responded by making provenance easier to display.\n\n## Royalties settle into a norm\nAfter several attempts to remove creator royalties, most large platforms have settled on optional or enforced structures that buyers can see before they bid. Predictability has done more for volume than any incentive programme.\n\n> A market with fewer participants and better information is a market that can be underwritten.\n\n## What to watch next\nWatch secondary sales rather than primary mints. Secondary activity is where collectors reveal what they actually value."
+  },
+  {
+    "slug": "ai-agents-move-onchain-payments",
+    "title": "AI agents move from demos to small live payments",
+    "excerpt": "Autonomous agents are starting to settle small payments onchain, and the limits of that model are becoming visible.",
+    "category": "ai-crypto",
+    "tags": [
+      "AI",
+      "Agents",
+      "Payments"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Emerging tech desk",
+    "published_at": "2026-12-06T13:10:00Z",
+    "reading_minutes": 5,
+    "featured": false,
+    "trending_rank": 3,
+    "image": "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "Code on a laptop screen in low light",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "Agents that pay for things have been a conference demonstration for two years. They are now a small live business.\n\n## What is actually being paid for\nThe first production use cases are unglamorous: data calls, compute time, API quotas and small machine-to-machine settlements. Each is small enough that a failed payment is a rounding error, which is why they are the ones that shipped.\n\n## Where the model breaks\nAgents need custody, limits and a way to prove intent. Most current designs give the agent a funded wallet and a spending cap, which works until the agent is wrong in a way the cap does not catch.\n\n> An agent with a wallet is a new kind of counterparty, and counterparties need limits, not trust.\n\n## What to watch next\nWatch the tooling for agent permissions and the volume of small transfers. The infrastructure that constrains agents is the infrastructure that will define the category."
+  },
+  {
+    "slug": "stablecoin-rules-enter-final-draft",
+    "title": "Stablecoin rules enter a final drafting round",
+    "excerpt": "Licensing, reserve standards and redemption rights are converging on a framework issuers can plan around.",
+    "category": "regulation",
+    "tags": [
+      "Stablecoins",
+      "Regulation",
+      "Policy"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Policy desk",
+    "published_at": "2026-12-06T07:45:00Z",
+    "reading_minutes": 6,
+    "featured": false,
+    "trending_rank": 6,
+    "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "A pen resting on a legal document",
+    "sources": [
+      "CryptoNestNews policy notes"
+    ],
+    "content": "Stablecoin legislation has spent years being nearly finished. The current draft is the first one issuers are treating as plannable.\n\n## What the draft settles\nReserve composition, redemption rights and the licensing perimeter are the three questions that decide whether a stablecoin business can be built. Each is now defined closely enough that treasury and compliance teams can model it.\n\n## What it leaves open\nThe treatment of non-bank issuers and the rules for cross-border distribution remain the parts that will decide how quickly supply moves. Issuers are planning for the strictest reading and hoping for the loosest.\n\n> Rules do not create demand. They decide who is allowed to serve it.\n\n## What to watch next\nWatch which issuers publish reserve attestations before they are required to. Voluntary disclosure is the clearest signal of who expects to be licensed."
+  },
+  {
+    "slug": "bitcoin-range-tightens-into-december",
+    "title": "Bitcoin's range tightens as volatility drains into year-end",
+    "excerpt": "Realised volatility has fallen to the low end of the year's range, and positioning is doing the same.",
+    "category": "markets",
+    "tags": [
+      "Bitcoin",
+      "Volatility",
+      "Market analysis"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Markets desk",
+    "published_at": "2026-12-05T16:00:00Z",
+    "reading_minutes": 5,
+    "featured": false,
+    "trending_rank": 8,
+    "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "A candlestick price chart on a dark screen",
+    "sources": [
+      "CryptoNestNews research notes",
+      "Public exchange data"
+    ],
+    "content": "Bitcoin has spent the quarter compressing. The chart is dull, and that is the point.\n\n## Structure before direction\nHigher lows have held while the upper end of the range has flattened, which is the shape of a market that is being accumulated rather than traded. Volume has confirmed it: rallies are being sold into less aggressively than dips are being bought.\n\n## Positioning is the tell\nFunding has drifted toward neutral and leverage has come out of the system. A market with less leverage can absorb a surprise without a cascade, which is why the tape feels calmer than the headlines.\n\n> Low volatility is not the absence of risk. It is risk waiting for a reason.\n\n## What to watch next\nWatch the upper end of the range and watch funding. A break higher with funding still neutral is a different market from a break higher with funding stretched."
+  },
+  {
+    "slug": "ethereum-upgrade-focus-shifts-to-ux",
+    "title": "Ethereum's upgrade agenda shifts from scaling to usability",
+    "excerpt": "With fees lower and capacity higher, the next round of work is about accounts, wallets and what users actually feel.",
+    "category": "ethereum",
+    "tags": [
+      "Ethereum",
+      "Roadmap",
+      "Wallets"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Protocols desk",
+    "published_at": "2026-12-05T09:30:00Z",
+    "reading_minutes": 5,
+    "featured": false,
+    "trending_rank": 9,
+    "image": "https://images.unsplash.com/photo-1516245834210-c4c142787335?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "The ethereum logo rendered in blue light",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "For a decade, Ethereum's roadmap was a capacity story. It is becoming an experience story.\n\n## Capacity is no longer the binding constraint\nCheaper blockspace and more of it moved the constraint from the protocol to the wallet. Users now lose money and time to approvals, recovery and key management far more often than to fees.\n\n## What changes next\nAccount abstraction, passkey signers and social recovery are the pieces that move the experience. Each removes a step that users currently have to understand, and each adds a dependency that has to be audited.\n\n> A chain is only as usable as the wallet in front of it.\n\n## What to watch next\nWatch wallet support for smart accounts and watch how quickly applications migrate to them. Adoption of the account model is the clearest measure of whether usability work is landing."
+  },
+  {
+    "slug": "solana-throughput-meets-demand",
+    "title": "Solana's throughput meets a different kind of demand",
+    "excerpt": "The network's capacity story has moved from surviving load to competing for it.",
+    "category": "altcoins",
+    "tags": [
+      "Solana",
+      "Infrastructure",
+      "Altcoins"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Markets desk",
+    "published_at": "2026-12-04T12:00:00Z",
+    "reading_minutes": 4,
+    "featured": false,
+    "trending_rank": 10,
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "A dark server room lit by blue lights",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "Solana's engineering agenda used to be about staying online under load. It is now about being the cheapest place to do something specific.\n\n## From uptime to share\nFee markets and priority fees have made the network's economics legible to applications, which is what let teams plan costs instead of guessing them. That is a quieter change than a throughput number and a more important one.\n\n## The competition is now vertical\nApplications that need cheap, fast settlement have concentrated on the network, and the ones that need something else have left. A general purpose chain is becoming a set of specific markets.\n\n> Capacity is only valuable when somebody is willing to pay for it.\n\n## What to watch next\nWatch priority fee distribution and the share of activity from the largest applications. Concentration is the risk that comes with winning."
+  },
+  {
+    "slug": "ether-options-market-prices-patience",
+    "title": "Ether options are pricing patience, not direction",
+    "excerpt": "Implied volatility has settled above realised volatility, which tells you what traders are paying to insure against a surprise.",
+    "category": "markets",
+    "tags": [
+      "Ethereum",
+      "Options",
+      "Volatility"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Derivatives desk",
+    "published_at": "2026-12-04T07:40:00Z",
+    "reading_minutes": 5,
+    "featured": false,
+    "trending_rank": 11,
+    "image": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "Trading charts displayed on a laptop in a dim room",
+    "sources": [
+      "CryptoNestNews research notes",
+      "Public derivatives data"
+    ],
+    "content": "In plain terms: options traders are paying more for insurance than the market has recently been charging for risk.\n\n## The gap between implied and realised\nImplied volatility sits above realised volatility, which is the normal state of an options market but an expensive one for anyone who keeps buying protection. The gap is the premium you pay for not having to guess.\n\n## Who is buying\nThe demand is mostly from holders who want to keep exposure without keeping the downside, rather than from traders betting on a direction. That is a defensive bid, and defensive bids fade slowly.\n\n> Paying for insurance is not a forecast. It is a decision about how much uncertainty you can carry.\n\n## What to watch next\nWatch whether the gap closes from the implied side or the realised side. A gap that closes because realised volatility rises is a different market from one that closes because protection gets cheaper."
+  },
+  {
+    "slug": "altcoin-breadth-narrows-as-liquidity-thins",
+    "title": "Altcoin breadth narrows as liquidity concentrates",
+    "excerpt": "Fewer names are carrying the market, and the breadth of participation is the most useful thing to watch.",
+    "category": "markets",
+    "tags": [
+      "Altcoins",
+      "Breadth",
+      "Market analysis"
+    ],
+    "author": "CryptoNestNews Editorial Desk",
+    "author_role": "Markets desk",
+    "published_at": "2026-12-03T10:20:00Z",
+    "reading_minutes": 4,
+    "featured": false,
+    "trending_rank": 12,
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=70",
+    "image_alt": "Financial data charts on a dark monitor",
+    "sources": [
+      "CryptoNestNews research notes"
+    ],
+    "content": "Breadth is the plainest measure of a market: how many names are participating, not how far the index has moved.\n\n## What narrowing means\nFewer assets are carrying the market, which makes the headline look healthier than the average holding. A narrow market can keep rising while most participants lose money, and it usually does.\n\n## Where the money sits\nLiquidity has concentrated in the largest names because that is where execution is cheapest and where risk can be hedged. Concentration is efficient until everyone needs the exit at once.\n\n> A market carried by a handful of names is a market with a handful of exits.\n\n## What to watch next\nWatch the number of assets above their long-term averages rather than the index level. Breadth turns before price does."
+  }
+]

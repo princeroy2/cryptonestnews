@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "bitcoin",
+    "name": "Bitcoin",
+    "ticker": "BTC",
+    "intro": "Coverage of Bitcoin as money, as a market and as an institution: flows, miners, custody, and the policy fights that move the price.",
+    "metaDescription": "Bitcoin news and analysis from CryptoNestNews: ETF flows, miner economics, on-chain data and the market structure behind BTC price action."
+  },
+  {
+    "slug": "ethereum",
+    "name": "Ethereum",
+    "ticker": "ETH",
+    "intro": "Ethereum's roadmap, staking economics, validator behaviour and the applications built on top of the network.",
+    "metaDescription": "Ethereum news from CryptoNestNews: staking yields, validator queues, protocol upgrades and the economics of the ETH market."
+  },
+  {
+    "slug": "altcoins",
+    "name": "Altcoins",
+    "ticker": "ALT",
+    "intro": "The wider market beyond the two largest assets, from liquid majors to the tokens trying to earn a place in institutional portfolios.",
+    "metaDescription": "Altcoin news and market coverage: Solana, XRP, Cardano and the tokens competing for liquidity beyond Bitcoin and Ethereum."
+  },
+  {
+    "slug": "defi",
+    "name": "DeFi",
+    "ticker": "DEFI",
+    "intro": "Lending, trading, stablecoins and the balance sheets of onchain finance, read the way a markets desk would read them.",
+    "metaDescription": "DeFi news from CryptoNestNews: lending markets, DEX volumes, stablecoin supply and the risk inside onchain credit."
+  },
+  {
+    "slug": "blockchain",
+    "name": "Blockchain",
+    "ticker": "CHAIN",
+    "intro": "Rollups, data availability, interoperability and the infrastructure decisions that shape where activity settles.",
+    "metaDescription": "Blockchain infrastructure news: layer 2 rollups, data availability, interoperability and the plumbing of onchain settlement."
+  },
+  {
+    "slug": "nft",
+    "name": "NFT",
+    "ticker": "NFT",
+    "intro": "Digital collectibles as a market: volumes, royalties, platforms and the collectors still bidding.",
+    "metaDescription": "NFT market news from CryptoNestNews: trading volumes, marketplace shifts, royalties and digital collectibles as an asset class."
+  },
+  {
+    "slug": "ai-crypto",
+    "name": "AI & Crypto",
+    "ticker": "AI",
+    "intro": "Where machine learning meets onchain markets: agents, compute markets, data provenance and the tokens attached to them.",
+    "metaDescription": "AI and crypto convergence coverage: autonomous agents, decentralized compute, data markets and the tokens behind them."
+  },
+  {
+    "slug": "regulation",
+    "name": "Regulation",
+    "ticker": "POLICY",
+    "intro": "Licensing, enforcement, tax treatment and the rulemaking that decides how digital assets reach mainstream finance.",
+    "metaDescription": "Crypto regulation news: licensing regimes, enforcement actions, tax treatment and the rules shaping digital asset markets."
+  },
+  {
+    "slug": "markets",
+    "name": "Market Analysis",
+    "ticker": "MARKET",
+    "intro": "Price structure, positioning and sentiment across Bitcoin, Ethereum and the wider digital asset market.",
+    "metaDescription": "Crypto market analysis: Bitcoin and Ethereum price structure, positioning, volatility and sentiment from CryptoNestNews."
+  },
+  {
+    "slug": "learn",
+    "name": "Crypto Basics",
+    "ticker": "LEARN",
+    "intro": "Plain-language explainers for readers starting from zero: what a cryptocurrency is, how wallets work, and what actually backs a stablecoin.",
+    "metaDescription": "Crypto basics explained without jargon: cryptocurrencies, bitcoin, blockchains, stablecoins and wallets, from CryptoNestNews."
+  }
+]

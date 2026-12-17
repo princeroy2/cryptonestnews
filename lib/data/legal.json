@@ -1,0 +1,136 @@
+{
+  "editorial-policy": {
+    "title": "Editorial policy",
+    "intro": "How CryptoNestNews decides what to publish, how sources are used, and how reporting is kept separate from opinion.",
+    "updated": "2026-12-01T00:00:00Z",
+    "sections": [
+      {
+        "heading": "What we publish",
+        "paragraphs": [
+          "CryptoNestNews publishes reporting on digital asset markets, policy and infrastructure, plus clearly labelled market analysis. We do not publish price targets, and we do not present speculation as reporting.",
+          "A story is published when a reader can answer three questions from it: what happened, why it happened, and what it changes. Stories that cannot answer those questions are not published."
+        ]
+      },
+      {
+        "heading": "Sources",
+        "paragraphs": [
+          "Every factual claim is attributed to a source a reader can check: a filing, a public dataset, a named person, or a published document. Anonymous sourcing is used only where a source would face a specific risk, and the reason is explained in the story.",
+          "Where a story relies on a document, we link to it or name it in the sources section at the end of the article."
+        ]
+      },
+      {
+        "heading": "Reporting and analysis",
+        "paragraphs": [
+          "Reporting describes what happened. Analysis describes what it means. The two are labelled separately, and analysis carries the desk that wrote it so a reader knows what they are reading.",
+          "Market analysis never presents a forecast as a fact, and never describes a position as a recommendation."
+        ]
+      },
+      {
+        "heading": "Corrections",
+        "paragraphs": [
+          "When we get something wrong, we correct it in the article and note the correction. We do not delete a story to remove an error, and we do not quietly edit a headline.",
+          "Corrections go to the editorial desk. We reply to corrections before anything else."
+        ]
+      },
+      {
+        "heading": "Independence",
+        "paragraphs": [
+          "Advertising is sold separately from editorial. Advertisers never see coverage before publication and have no influence over what we publish.",
+          "Sponsored content is labelled as sponsored on the article, in the headline area, and in the newsletter."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "What CryptoNestNews collects, why it collects it, and how you can have it removed.",
+    "updated": "2026-12-01T00:00:00Z",
+    "sections": [
+      {
+        "heading": "What we collect",
+        "paragraphs": [
+          "We collect the email address you give us when you subscribe to the briefing. We collect basic, aggregated usage information about how pages are read so we can tell which coverage is useful.",
+          "We do not buy personal data, and we do not sell it."
+        ]
+      },
+      {
+        "heading": "How we use it",
+        "paragraphs": [
+          "A newsletter address is used to send the briefing and nothing else. We do not pass it to advertisers, and we do not add it to any other list.",
+          "Aggregated usage information is used to decide what to cover and how to present it. It is not used to build a profile of an individual reader."
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "paragraphs": [
+          "The site stores your theme preference in your browser so the site opens in the theme you chose. That preference stays on your device.",
+          "If measurement or advertising tools are added, they will be disclosed here before they are used."
+        ]
+      },
+      {
+        "heading": "Removing your data",
+        "paragraphs": [
+          "You can ask for your newsletter address to be removed at any time by writing to the privacy desk. Removal is actioned without asking why."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "intro": "The terms that apply when you read or subscribe to CryptoNestNews.",
+    "updated": "2026-12-01T00:00:00Z",
+    "sections": [
+      {
+        "heading": "Using this site",
+        "paragraphs": [
+          "You may read, quote and link to our coverage with attribution. You may not republish substantial parts of it commercially without permission.",
+          "You may not use the site to distribute unlawful material, to scrape it at volume, or to interfere with its operation."
+        ]
+      },
+      {
+        "heading": "Subscriptions",
+        "paragraphs": [
+          "The briefing is sent to the address you provide. You can unsubscribe from any issue, and removal is immediate."
+        ]
+      },
+      {
+        "heading": "Availability",
+        "paragraphs": [
+          "We aim to keep the site available and accurate, but we do not guarantee that it will be uninterrupted or free of error."
+        ]
+      },
+      {
+        "heading": "Liability",
+        "paragraphs": [
+          "The site is provided as it is. To the extent permitted by law, CryptoNestNews is not liable for decisions you make based on what you read here."
+        ]
+      }
+    ]
+  },
+  "disclaimer": {
+    "title": "Disclaimer",
+    "intro": "What our coverage is, and what it is not.",
+    "updated": "2026-12-01T00:00:00Z",
+    "sections": [
+      {
+        "heading": "Not investment advice",
+        "paragraphs": [
+          "Nothing published by CryptoNestNews is investment, legal, tax or accounting advice. Nothing on this site is a recommendation to buy, sell or hold any asset.",
+          "Digital assets are volatile and can lose value quickly. Any decision you make about them is your own, and you should take advice from someone qualified before you make it."
+        ]
+      },
+      {
+        "heading": "Market data",
+        "paragraphs": [
+          "Live prices and market data are provided by third-party sources and are shown for information only. They may be delayed or briefly inaccurate."
+        ]
+      },
+      {
+        "heading": "Forward-looking statements",
+        "paragraphs": [
+          "Analysis may describe what could happen next. Those statements are opinion, not forecasts we guarantee, and they are labelled as analysis wherever they appear."
+        ]
+      }
+    ]
+  }
+}
