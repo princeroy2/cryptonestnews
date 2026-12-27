@@ -1,156 +1,289 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 const API = "https://www.crytponews.fun/mobile";
+
 type Article = {
   id: number;
   slug: string;
   title: string;
   category?: string;
-  author?: string;
   source?: string;
+  author?: string;
   description?: string;
   full_text?: string;
+  published_at?: string;
+  source_url?: string;
+  url?: string;
   image?: string;
+  featured_image?: string;
+  content_json?: string;
   meta_title?: string;
   meta_description?: string;
-  tags?: any;
-  content_json?: any;
-  status: "draft" | "published";
+  tags?: string | string[];
+  sources_json?: string;
+  status?: "draft" | "published";
 };
 
-const emptyArticle = {
-  slug: "",
+type FormState = {
+  title: string;
+  slug: string;
+  category: string;
+  author: string;
+  source: string;
+  description: string;
+  full_text: string;
+  image: string;
+  source_url: string;
+  meta_title: string;
+  meta_description: string;
+  tags: string;
+  status: "draft" | "published";
+  published_at: string;
+};
+
+const emptyForm: FormState = {
   title: "",
-  category: "bitcoin",
-  author: "Editorial Desk",
-  source: "CryptoNestNews",
+  slug: "",
+  category: "markets",
+  author: "",
+  source: "",
   description: "",
   full_text: "",
   image: "",
+  source_url: "",
   meta_title: "",
   meta_description: "",
-  tags: "[]",
-  content_json: "{}",
-  status: "draft" as "draft" | "published",
+  tags: "",
+  status: "draft",
+  published_at: "",
 };
 
-export default function MobileDataPage() {
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+function parseTags(value: Article["tags"]): string[] {
+  if (Array.isArray(value)) return value;
+
+  if (!value) return [];
+
+  try {
+    const parsed = JSON.parse(value);
+    if (Array.isArray(parsed)) return parsed;
+  } catch {
+    // Support comma-separated tags too.
+  }
+
+  return value.split(",").map((tag) => tag.trim()).filter(Boolean);
+}
+
+function dateForInput(value?: string) {
+  if (!value) return "";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  const local = new Date(
+    date.getTime() - date.getTimezoneOffset() * 60000
+  );
+
+  return local.toISOString().slice(0, 16);
+}
+
+function readCookie(name: string) {
+  if (typeof document === "undefined") return "";
+
+  const item = document.cookie
+    .split("; ")
+    .find((cookie) => cookie.startsWith(`${name}=`));
+
+  return item ? decodeURIComponent(item.split("=").slice(1).join("=")) : "";
+}
+
+async function request(
+  path: string,
+  options: RequestInit = {}
+) {
+  const method = (options.method || "GET").toUpperCase();
+
+  const headers = new Headers(options.headers);
+
+  if (options.body && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const csrf = readCookie("mobile_csrf");
+
+    if (csrf) headers.set("X-CSRF-Token", csrf);
+  }
+
+  const response = await fetch(`${API}${path}`, {
+    ...options,
+    method,
+    headers,
+    credentials: "include",
+    cache: "no-store",
+  });
+
+  const text = await response.text();
+
+  let data: any = {};
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = { detail: text };
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data.detail || data.message || `Request failed (${response.status})`
+    );
+  }
+
+  return data;
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  required = false,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <label className="block space-y-2">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        {label}
+      </span>
+
+      <input
+        type={type}
+        value={value}
+        required={required}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+        className="w-full rounded-[4px] border border-border bg-background px-3 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
+      />
+    </label>
+  );
+}
+
+function TextArea({
+  label,
+  value,
+  onChange,
+  placeholder,
+  rows = 4,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  rows?: number;
+}) {
+  return (
+    <label className="block space-y-2">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        {label}
+      </span>
+
+      <textarea
+        value={value}
+        rows={rows}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+        className="w-full resize-y rounded-[4px] border border-border bg-background px-3 py-3 text-sm leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary"
+      />
+    </label>
+  );
+}
+
+export default function MobileArticlePage() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [checking, setChecking] = useState(true);
   const [loginKey, setLoginKey] = useState("");
-  const [csrf, setCsrf] = useState("");
+  const [loginLoading, setLoginLoading] = useState(false);
+
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
+
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("all");
-  const [editing, setEditing] = useState<number | null>(null);
+  const [statusFilter, setStatusFilter] = useState("all");
+
+  const [editingId, setEditingId] = useState<number | null>(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState(emptyArticle);
+  const [form, setForm] = useState<FormState>(emptyForm);
 
-  const [total, setTotal] = useState(0);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
-  function readCsrf() {
-    const match = document.cookie.match(/(?:^|; )mobile_csrf=([^;]*)/);
-    return match ? decodeURIComponent(match[1]) : "";
-  }
+  const update = (key: keyof FormState, value: string) => {
+    setForm((previous) => ({
+      ...previous,
+      [key]: value,
+    }));
+  };
 
-  async function request(path: string, options: RequestInit = {}) {
-    const headers = new Headers(options.headers);
-
-    headers.set("Content-Type", "application/json");
-
-    if (options.method && options.method !== "GET") {
-      const token = csrf || readCsrf();
-      headers.set("X-CSRF-Token", token);
-    }
-
-    const response = await fetch(`${API}${path}`, {
-      ...options,
-      headers,
-      credentials: "include",
-    });
-
-    if (!response.ok) {
-      const result = await response.json().catch(() => ({}));
-      throw new Error(result.detail || `Request failed (${response.status})`);
-    }
-
-    if (response.status === 204) return null;
-
-    return response.json();
-  }
-
-  async function login(e: React.FormEvent) {
-    e.preventDefault();
+  const loadArticles = useCallback(async () => {
     setLoading(true);
     setError("");
 
     try {
-      const result = await request("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ key: loginKey }),
-      });
+      const data = await request("/articles?page=1&page_size=100");
 
-      setCsrf(result.csrf_token);
-      setLoggedIn(true);
-      setLoginKey("");
-    } catch (err: any) {
-      setError(err.message);
+      const list = Array.isArray(data)
+        ? data
+        : data.items || data.articles || data.results || [];
+
+      setArticles(list);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Unable to load articles"
+      );
     } finally {
       setLoading(false);
     }
-  }
-
-  async function loadArticles() {
-    setLoading(true);
-    setError("");
-
-    try {
-      const params = new URLSearchParams({
-        page: "1",
-        page_size: "100",
-      });
-
-      if (search.trim()) params.set("q", search.trim());
-
-      const result = await request(`/articles?${params}`);
-
-      setArticles(result.items || []);
-      setTotal(result.total || 0);
-    } catch (err: any) {
-      setError(err.message);
-
-      if (err.message.includes("Login required")) {
-        setLoggedIn(false);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }
+  }, []);
 
   useEffect(() => {
     let active = true;
 
-    async function checkSession() {
-      try {
-        const result = await fetch(`${API}/auth/me`, {
-          credentials: "include",
-        });
-
-        if (result.ok && active) {
-          setCsrf(readCsrf());
-          setLoggedIn(true);
-        }
-      } catch {
-        // User remains on login screen.
-      }
-    }
-
-    checkSession();
+    request("/auth/me")
+      .then(() => {
+        if (!active) return;
+        setLoggedIn(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setLoggedIn(false);
+      })
+      .finally(() => {
+        if (active) setChecking(false);
+      });
 
     return () => {
       active = false;
@@ -159,562 +292,707 @@ export default function MobileDataPage() {
 
   useEffect(() => {
     if (loggedIn) loadArticles();
-  }, [loggedIn]);
+  }, [loggedIn, loadArticles]);
 
-  function newArticle() {
-    setEditing(null);
-    setForm({ ...emptyArticle });
-    setShowForm(true);
-  }
+  async function handleLogin(event: React.FormEvent) {
+    event.preventDefault();
 
-  function editArticle(article: Article) {
-    setEditing(article.id);
-
-    setForm({
-      slug: article.slug || "",
-      title: article.title || "",
-      category: article.category || "",
-      author: article.author || "",
-      source: article.source || "",
-      description: article.description || "",
-      full_text: article.full_text || "",
-      image: article.image || "",
-      meta_title: article.meta_title || "",
-      meta_description: article.meta_description || "",
-      tags: JSON.stringify(article.tags ?? [], null, 2),
-      content_json: JSON.stringify(article.content_json ?? {}, null, 2),
-      status: article.status,
-    });
-
-    setShowForm(true);
-  }
-
-  async function saveArticle(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
+    setLoginLoading(true);
     setError("");
 
     try {
-      let tags;
-      let content_json;
+      await request("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ login_key: loginKey }),
+      });
 
-      try {
-        tags = JSON.parse(form.tags || "[]");
-        content_json = JSON.parse(form.content_json || "{}");
-      } catch {
-        throw new Error("Tags aur Content JSON ka format check karein.");
-      }
-
-      const payload = {
-        ...form,
-        tags,
-        content_json,
-      };
-
-      await request(
-        editing ? `/articles/${editing}` : "/articles",
-        {
-          method: editing ? "PUT" : "POST",
-          body: JSON.stringify(payload),
-        }
-      );
-
-      setShowForm(false);
-      setEditing(null);
-      setForm({ ...emptyArticle });
-
-      await loadArticles();
-    } catch (err: any) {
-      setError(err.message);
+      setLoggedIn(true);
+      setLoginKey("");
+      setMessage("Login successful");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed");
     } finally {
-      setSaving(false);
-    }
-  }
-
-  async function deleteArticle(id: number) {
-    if (!confirm("Are you sure you want to delete this article?")) return;
-
-    try {
-      await request(`/articles/${id}`, { method: "DELETE" });
-      await loadArticles();
-    } catch (err: any) {
-      setError(err.message);
+      setLoginLoading(false);
     }
   }
 
   async function logout() {
     try {
       await request("/auth/logout", { method: "POST" });
-    } catch (err: any) {
-      setError(err.message);
+    } catch {
+      // Clear the local panel state even if logout request fails.
     }
 
     setLoggedIn(false);
-    setCsrf("");
     setArticles([]);
+    setShowForm(false);
+    setEditingId(null);
   }
 
-  const visibleArticles = articles.filter((article) => {
-    if (filter === "all") return true;
-    return article.status === filter;
-  });
+  function openNewArticle() {
+    setEditingId(null);
+    setForm(emptyForm);
+    setShowForm(true);
+    setMessage("");
+    setError("");
+  }
 
-  const drafts = articles.filter((a) => a.status === "draft").length;
-  const published = articles.filter((a) => a.status === "published").length;
+  function openEdit(article: Article) {
+    setEditingId(article.id);
 
-  const inputStyle = {
-    width: "100%",
-    padding: "12px",
-    border: "1px solid #303746",
-    borderRadius: "9px",
-    background: "#111827",
-    color: "#fff",
-    fontSize: "14px",
-    boxSizing: "border-box" as const,
-  };
+    setForm({
+      title: article.title || "",
+      slug: article.slug || "",
+      category: article.category || "markets",
+      author: article.author || "",
+      source: article.source || "",
+      description: article.description || "",
+      full_text: article.full_text || "",
+      image: article.image || article.featured_image || "",
+      source_url: article.source_url || "",
+      meta_title: article.meta_title || "",
+      meta_description: article.meta_description || "",
+      tags: parseTags(article.tags).join(", "),
+      status: article.status || "draft",
+      published_at: dateForInput(article.published_at),
+    });
 
-  const labelStyle = {
-    display: "block",
-    marginBottom: "7px",
-    fontSize: "13px",
-    fontWeight: 600,
-    color: "#cbd5e1",
-  };
+    setShowForm(true);
+    setMessage("");
+    setError("");
+  }
+
+  function insertContent(marker: string) {
+    const addition =
+      marker === "## "
+        ? "\n\n## Heading\n\n"
+        : marker === "> "
+          ? "\n\n> Quote text\n\n"
+          : marker === "- "
+            ? "\n\n- First item\n- Second item\n\n"
+            : "\n\n";
+
+    update(
+      "full_text",
+      form.full_text
+        ? `${form.full_text}${addition}`
+        : addition.trimStart()
+    );
+  }
+
+  async function saveArticle(event: React.FormEvent) {
+    event.preventDefault();
+
+    setSaving(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const tags = form.tags
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter(Boolean);
+
+      const payload = {
+        title: form.title.trim(),
+        slug: form.slug.trim() || slugify(form.title),
+        category: form.category.trim() || "markets",
+        author: form.author.trim(),
+        source: form.source.trim(),
+        description: form.description.trim(),
+        full_text: form.full_text,
+        image: form.image.trim(),
+        featured_image: form.image.trim(),
+        source_url: form.source_url.trim(),
+        url: form.source_url.trim(),
+        meta_title: form.meta_title.trim(),
+        meta_description: form.meta_description.trim(),
+        tags: JSON.stringify(tags),
+        sources_json: JSON.stringify(
+          form.source_url.trim() ? [form.source_url.trim()] : []
+        ),
+        content_json: JSON.stringify({
+          format: "article-body-text-v1",
+          content: form.full_text,
+        }),
+        published_at: form.published_at
+          ? new Date(form.published_at).toISOString()
+          : null,
+        status: form.status,
+      };
+
+      if (editingId !== null) {
+        await request(`/articles/${editingId}`, {
+          method: "PUT",
+          body: JSON.stringify(payload),
+        });
+
+        setMessage("Article updated successfully");
+      } else {
+        await request("/articles", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+
+        setMessage("Article created successfully");
+      }
+
+      setShowForm(false);
+      setEditingId(null);
+      setForm(emptyForm);
+
+      await loadArticles();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Unable to save article"
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function deleteArticle(article: Article) {
+    const confirmed = window.confirm(
+      `Delete "${article.title}"? This cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setError("");
+    setMessage("");
+
+    try {
+      await request(`/articles/${article.id}`, {
+        method: "DELETE",
+      });
+
+      setMessage("Article deleted successfully");
+      await loadArticles();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Unable to delete article"
+      );
+    }
+  }
+
+  const filteredArticles = useMemo(() => {
+    return articles.filter((article) => {
+      const matchesSearch = [
+        article.title,
+        article.slug,
+        article.category,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+      const matchesStatus =
+        statusFilter === "all" || article.status === statusFilter;
+
+      return matchesSearch && matchesStatus;
+    });
+  }, [articles, search, statusFilter]);
+
+  const publishedCount = articles.filter(
+    (article) => article.status === "published"
+  ).length;
+
+  const draftCount = articles.filter(
+    (article) => article.status === "draft"
+  ).length;
+
+  if (checking) {
+    return (
+      <main className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          Checking session...
+        </p>
+      </main>
+    );
+  }
 
   if (!loggedIn) {
     return (
-      <main style={{
-        minHeight: "100vh",
-        background: "#080d18",
-        color: "white",
-        display: "grid",
-        placeItems: "center",
-        padding: "20px",
-      }}>
-        <form onSubmit={login} style={{
-          width: "100%",
-          maxWidth: "390px",
-          padding: "28px",
-          background: "#111827",
-          border: "1px solid #263246",
-          borderRadius: "18px",
-          boxSizing: "border-box",
-        }}>
-          <h1 style={{ fontSize: "25px", marginBottom: "8px" }}>
+      <main className="mx-auto flex min-h-screen max-w-[1180px] items-center justify-center px-4 py-10 sm:px-6">
+        <div className="w-full max-w-md rounded-[4px] border border-border bg-card p-6 sm:p-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
             CryptoNestNews
-          </h1>
-
-          <p style={{ color: "#94a3b8", marginBottom: "28px" }}>
-            Mobile Publishing Panel
           </p>
 
-          <label style={labelStyle}>Login Key</label>
+          <h1 className="mt-3 font-display text-3xl text-foreground">
+            Mobile Publishing
+          </h1>
 
-          <input
-            type="password"
-            value={loginKey}
-            onChange={(e) => setLoginKey(e.target.value)}
-            placeholder="Enter your login key"
-            required
-            style={inputStyle}
-          />
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Sign in to manage your articles.
+          </p>
 
-          {error && (
-            <p style={{ color: "#fb7185", fontSize: "13px" }}>
-              {error}
-            </p>
-          )}
+          <form onSubmit={handleLogin} className="mt-8 space-y-5">
+            <Field
+              label="Login Key"
+              value={loginKey}
+              onChange={setLoginKey}
+              type="password"
+              placeholder="Enter your login key"
+              required
+            />
 
-          <button disabled={loading} style={primaryButton}>
-            {loading ? "Logging in..." : "Secure Login"}
-          </button>
-        </form>
+            {error && (
+              <p className="text-sm text-red-500">{error}</p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loginLoading}
+              className="w-full rounded-[4px] bg-primary px-4 py-3 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
+            >
+              {loginLoading ? "Signing in..." : "Sign In"}
+            </button>
+          </form>
+        </div>
       </main>
     );
   }
 
   return (
-    <main style={{
-      minHeight: "100vh",
-      background: "#080d18",
-      color: "#f8fafc",
-      padding: "18px",
-      fontFamily: "Arial, sans-serif",
-    }}>
-      <div style={{ maxWidth: "1050px", margin: "auto" }}>
+    <main className="mx-auto min-h-screen max-w-[1180px] px-4 py-8 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+            CryptoNestNews
+          </p>
 
-        <header style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "12px",
-          marginBottom: "25px",
-        }}>
-          <div>
-            <h1 style={{ fontSize: "23px", margin: 0 }}>
-              CryptoNestNews
-            </h1>
-            <p style={{ color: "#94a3b8", fontSize: "13px" }}>
-              Mobile Article Manager
-            </p>
-          </div>
+          <h1 className="mt-2 font-display text-3xl text-foreground">
+            Article Publishing
+          </h1>
 
-          <button onClick={logout} style={secondaryButton}>
-            Logout
-          </button>
-        </header>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-          gap: "10px",
-          marginBottom: "22px",
-        }}>
-          <Stat title="Total" value={total} />
-          <Stat title="Published" value={published} />
-          <Stat title="Drafts" value={drafts} />
+          <p className="mt-1 text-sm text-muted-foreground">
+            Manage your articles and SEO content.
+          </p>
         </div>
 
-        <div style={{
-          display: "flex",
-          gap: "10px",
-          flexWrap: "wrap",
-          marginBottom: "18px",
-        }}>
-          <button onClick={newArticle} style={primaryButton}>
-            + Add Article
-          </button>
+        <button
+          onClick={logout}
+          className="rounded-[4px] border border-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+        >
+          Logout
+        </button>
+      </header>
 
-          <button onClick={loadArticles} style={secondaryButton}>
-            Refresh
-          </button>
+      <section className="mt-6 grid grid-cols-3 gap-3">
+        <div className="rounded-[4px] border border-border bg-card p-4">
+          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+            Total
+          </p>
+          <p className="mt-2 font-display text-2xl text-foreground">
+            {articles.length}
+          </p>
         </div>
 
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") loadArticles();
-          }}
-          placeholder="Search articles..."
-          style={{ ...inputStyle, marginBottom: "12px" }}
-        />
-
-        <div style={{
-          display: "flex",
-          gap: "8px",
-          marginBottom: "18px",
-          flexWrap: "wrap",
-        }}>
-          {["all", "published", "draft"].map((item) => (
-            <button
-              key={item}
-              onClick={() => setFilter(item)}
-              style={{
-                ...secondaryButton,
-                background: filter === item ? "#2563eb" : "#172033",
-              }}
-            >
-              {item.toUpperCase()}
-            </button>
-          ))}
+        <div className="rounded-[4px] border border-border bg-card p-4">
+          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+            Published
+          </p>
+          <p className="mt-2 font-display text-2xl text-foreground">
+            {publishedCount}
+          </p>
         </div>
 
-        {error && (
-          <p style={{ color: "#fb7185", fontSize: "14px" }}>{error}</p>
-        )}
+        <div className="rounded-[4px] border border-border bg-card p-4">
+          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+            Drafts
+          </p>
+          <p className="mt-2 font-display text-2xl text-foreground">
+            {draftCount}
+          </p>
+        </div>
+      </section>
 
-        {loading && <p style={{ color: "#94a3b8" }}>Loading...</p>}
+      {message && (
+        <div className="mt-5 rounded-[4px] border border-border bg-card px-4 py-3 text-sm text-foreground">
+          {message}
+        </div>
+      )}
 
-        <div style={{ display: "grid", gap: "12px" }}>
-          {visibleArticles.map((article) => (
-            <article key={article.id} style={{
-              background: "#111827",
-              border: "1px solid #263246",
-              borderRadius: "12px",
-              padding: "16px",
-            }}>
-              <div style={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: "10px",
-              }}>
-                <span style={{
-                  fontSize: "11px",
-                  color: article.status === "published" ? "#4ade80" : "#fbbf24",
-                  fontWeight: "bold",
-                }}>
-                  {article.status.toUpperCase()}
-                </span>
-                <span style={{ color: "#64748b", fontSize: "12px" }}>
-                  ID: {article.id}
-                </span>
-              </div>
+      {error && (
+        <div className="mt-5 rounded-[4px] border border-red-500/30 bg-red-500/5 px-4 py-3 text-sm text-red-500">
+          {error}
+        </div>
+      )}
 
-              <h3 style={{ fontSize: "16px", lineHeight: 1.5 }}>
-                {article.title}
-              </h3>
-
-              <p style={{ color: "#94a3b8", fontSize: "12px" }}>
-                {article.category} · {article.author}
+      {showForm ? (
+        <section className="mt-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary">
+                {editingId ? "Edit Article" : "New Article"}
               </p>
 
-              <div style={{ display: "flex", gap: "8px" }}>
-                <button
-                  onClick={() => editArticle(article)}
-                  style={secondaryButton}
-                >
-                  Edit
-                </button>
-
-                <button
-                  onClick={() => deleteArticle(article.id)}
-                  style={deleteButton}
-                >
-                  Delete
-                </button>
-              </div>
-            </article>
-          ))}
-
-          {!loading && visibleArticles.length === 0 && (
-            <p style={{ color: "#94a3b8", textAlign: "center" }}>
-              No articles found.
-            </p>
-          )}
-        </div>
-
-        {showForm && (
-          <div style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,.85)",
-            zIndex: 100,
-            overflowY: "auto",
-            padding: "15px",
-          }}>
-            <form onSubmit={saveArticle} style={{
-              maxWidth: "750px",
-              margin: "20px auto",
-              padding: "22px",
-              background: "#111827",
-              border: "1px solid #334155",
-              borderRadius: "16px",
-            }}>
-              <h2 style={{ fontSize: "21px", marginTop: 0 }}>
-                {editing ? "Edit Article" : "Create Article"}
+              <h2 className="mt-2 font-display text-2xl text-foreground">
+                Article Details
               </h2>
+            </div>
 
-              <Field label="Article Title">
-                <input
-                  required
-                  value={form.title}
-                  onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  style={inputStyle}
-                />
-              </Field>
+            <button
+              type="button"
+              onClick={() => setShowForm(false)}
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-primary"
+            >
+              Cancel
+            </button>
+          </div>
 
-              <Field label="Slug">
-                <input
-                  required
-                  value={form.slug}
-                  onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                  placeholder="article-url-slug"
-                  style={inputStyle}
-                />
-              </Field>
+          <form onSubmit={saveArticle} className="mt-6 space-y-8">
+            <section className="space-y-5">
+              <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+                Basic Information
+              </h3>
 
-              <Field label="Category">
-                <input
+              <Field
+                label="Article Title"
+                value={form.title}
+                onChange={(value) => {
+                  setForm((previous) => ({
+                    ...previous,
+                    title: value,
+                    slug:
+                      editingId === null
+                        ? slugify(value)
+                        : previous.slug,
+                  }));
+                }}
+                placeholder="Enter article title"
+                required
+              />
+
+              <Field
+                label="Slug"
+                value={form.slug}
+                onChange={(value) => update("slug", slugify(value))}
+                placeholder="article-url-slug"
+                required
+              />
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field
+                  label="Category"
                   value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  style={inputStyle}
+                  onChange={(value) => update("category", value)}
+                  placeholder="markets"
                 />
-              </Field>
 
-              <Field label="Author">
-                <input
+                <Field
+                  label="Author"
                   value={form.author}
-                  onChange={(e) => setForm({ ...form, author: e.target.value })}
-                  style={inputStyle}
+                  onChange={(value) => update("author", value)}
+                  placeholder="Editorial Desk"
                 />
-              </Field>
 
-              <Field label="Source">
-                <input
+                <Field
+                  label="Source"
                   value={form.source}
-                  onChange={(e) => setForm({ ...form, source: e.target.value })}
-                  style={inputStyle}
+                  onChange={(value) => update("source", value)}
+                  placeholder="News source"
                 />
-              </Field>
 
-              <Field label="Short Description / Excerpt">
-                <textarea
-                  value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  rows={3}
-                  style={inputStyle}
+                <Field
+                  label="Published At"
+                  type="datetime-local"
+                  value={form.published_at}
+                  onChange={(value) => update("published_at", value)}
                 />
-              </Field>
+              </div>
 
-              <Field label="Article Content">
-                <textarea
-                  value={form.full_text}
-                  onChange={(e) => setForm({ ...form, full_text: e.target.value })}
-                  rows={10}
-                  style={inputStyle}
-                  placeholder="Write article content..."
-                />
-              </Field>
+              <TextArea
+                label="Description / Excerpt"
+                value={form.description}
+                onChange={(value) => update("description", value)}
+                placeholder="Short article summary..."
+                rows={4}
+              />
+            </section>
 
-              <Field label="Featured Image URL">
-                <input
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  style={inputStyle}
-                  placeholder="https://..."
-                />
-              </Field>
+            <section className="space-y-5 border-t border-border pt-7">
+              <div>
+                <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+                  Article Content
+                </h3>
 
-              <Field label="SEO Meta Title">
-                <input
-                  value={form.meta_title}
-                  onChange={(e) => setForm({ ...form, meta_title: e.target.value })}
-                  style={inputStyle}
-                />
-              </Field>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Content format supported by your ArticleBody component.
+                </p>
+              </div>
 
-              <Field label="SEO Meta Description">
-                <textarea
-                  value={form.meta_description}
-                  onChange={(e) => setForm({ ...form, meta_description: e.target.value })}
-                  rows={3}
-                  style={inputStyle}
-                />
-              </Field>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: "Paragraph", marker: "\n\n" },
+                  { label: "H2 Heading", marker: "## " },
+                  { label: "Quote", marker: "> " },
+                  { label: "Bullet List", marker: "- " },
+                ].map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => insertContent(item.marker)}
+                    className="rounded-[4px] border border-border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    + {item.label}
+                  </button>
+                ))}
+              </div>
 
-              <Field label="Tags (JSON array)">
-                <textarea
-                  value={form.tags}
-                  onChange={(e) => setForm({ ...form, tags: e.target.value })}
-                  rows={3}
-                  style={inputStyle}
-                  placeholder='["Bitcoin", "Crypto"]'
-                />
-              </Field>
+              <TextArea
+                label="Full Article Text"
+                value={form.full_text}
+                onChange={(value) => update("full_text", value)}
+                placeholder={`Write your article here...
 
-              <Field label="Content JSON">
-                <textarea
-                  value={form.content_json}
-                  onChange={(e) => setForm({ ...form, content_json: e.target.value })}
-                  rows={6}
-                  style={inputStyle}
-                  placeholder="Rich content metadata JSON"
-                />
-              </Field>
+## Market Analysis
 
-              <Field label="Article Status">
+Your paragraph goes here.
+
+> Important quote
+
+- First point
+- Second point`}
+                rows={18}
+              />
+
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Use blank lines between paragraphs. Start headings with ##,
+                quotes with &gt; and bullet items with -.
+              </p>
+            </section>
+
+            <section className="space-y-5 border-t border-border pt-7">
+              <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+                Featured Image & Sources
+              </h3>
+
+              <Field
+                label="Image URL"
+                value={form.image}
+                onChange={(value) => update("image", value)}
+                placeholder="https://example.com/image.jpg"
+              />
+
+              {form.image && (
+                <div className="overflow-hidden rounded-[4px] border border-border">
+                  <img
+                    src={form.image}
+                    alt="Article image preview"
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                </div>
+              )}
+
+              <Field
+                label="Source URL"
+                value={form.source_url}
+                onChange={(value) => update("source_url", value)}
+                placeholder="https://source-website.com/article"
+              />
+
+              <Field
+                label="Tags (comma separated)"
+                value={form.tags}
+                onChange={(value) => update("tags", value)}
+                placeholder="Bitcoin, Crypto, Markets"
+              />
+            </section>
+
+            <section className="space-y-5 border-t border-border pt-7">
+              <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+                SEO Settings
+              </h3>
+
+              <Field
+                label="Meta Title"
+                value={form.meta_title}
+                onChange={(value) => update("meta_title", value)}
+                placeholder="SEO title"
+              />
+
+              <TextArea
+                label="Meta Description"
+                value={form.meta_description}
+                onChange={(value) => update("meta_description", value)}
+                placeholder="SEO description..."
+                rows={3}
+              />
+            </section>
+
+            <section className="space-y-5 border-t border-border pt-7">
+              <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+                Publishing
+              </h3>
+
+              <label className="block space-y-2">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  Article Status
+                </span>
+
                 <select
                   value={form.status}
-                  onChange={(e) => setForm({
-                    ...form,
-                    status: e.target.value as "draft" | "published",
-                  })}
-                  style={inputStyle}
+                  onChange={(event) =>
+                    update("status", event.target.value)
+                  }
+                  className="w-full rounded-[4px] border border-border bg-background px-3 py-3 text-sm text-foreground outline-none focus:border-primary"
                 >
-                  <option value="draft">Save as Draft</option>
-                  <option value="published">Publish Article</option>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
                 </select>
-              </Field>
+              </label>
+            </section>
 
-              <div style={{
-                display: "flex",
-                gap: "10px",
-                flexWrap: "wrap",
-                marginTop: "20px",
-              }}>
-                <button disabled={saving} style={primaryButton}>
-                  {saving ? "Saving..." : editing ? "Update Article" : "Save Article"}
-                </button>
+            <div className="flex flex-wrap gap-3 border-t border-border pt-6">
+              <button
+                type="submit"
+                disabled={saving}
+                className="flex-1 rounded-[4px] bg-primary px-5 py-3 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
+              >
+                {saving
+                  ? "Saving..."
+                  : form.status === "published"
+                    ? "Publish Article"
+                    : "Save Draft"}
+              </button>
 
-                <button
-                  type="button"
-                  onClick={() => setShowForm(false)}
-                  style={secondaryButton}
-                >
-                  Cancel
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setShowForm(false)}
+                className="rounded-[4px] border border-border px-5 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-primary"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </section>
+      ) : (
+        <section className="mt-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-2xl text-foreground">
+              Articles
+            </h2>
 
-              {error && (
-                <p style={{ color: "#fb7185" }}>{error}</p>
-              )}
-            </form>
+            <button
+              onClick={openNewArticle}
+              className="rounded-[4px] bg-primary px-4 py-3 font-heading text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              + New Article
+            </button>
           </div>
-        )}
-      </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_180px]">
+            <input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search title or slug..."
+              className="w-full rounded-[4px] border border-border bg-background px-3 py-3 text-sm text-foreground outline-none focus:border-primary"
+            />
+
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+              className="rounded-[4px] border border-border bg-background px-3 py-3 text-sm text-foreground outline-none focus:border-primary"
+            >
+              <option value="all">All statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+
+          {loading ? (
+            <p className="py-10 text-center font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+              Loading articles...
+            </p>
+          ) : filteredArticles.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">
+              No articles found.
+            </p>
+          ) : (
+            <div className="mt-5 space-y-3">
+              {filteredArticles.map((article) => (
+                <article
+                  key={article.id}
+                  className="rounded-[4px] border border-border bg-card p-4"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-primary">
+                          {article.category || "Markets"}
+                        </span>
+
+                        <span className="text-muted-foreground">·</span>
+
+                        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                          {article.status || "Unknown"}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-display text-lg leading-snug text-foreground">
+                        {article.title}
+                      </h3>
+
+                      <p className="mt-2 break-all font-mono text-[10px] text-muted-foreground">
+                        /articles/{article.slug}
+                      </p>
+
+                      {article.description && (
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                          {article.description}
+                        </p>
+                      )}
+                    </div>
+
+                    {article.image && (
+                      <img
+                        src={article.image}
+                        alt=""
+                        className="h-16 w-24 rounded-[4px] border border-border object-cover"
+                      />
+                    )}
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-3">
+                    <button
+                      onClick={() => openEdit(article)}
+                      className="rounded-[4px] border border-border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-foreground hover:border-primary hover:text-primary"
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      onClick={() => deleteArticle(article)}
+                      className="rounded-[4px] border border-border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-red-500 hover:border-red-500"
+                    >
+                      Delete
+                    </button>
+
+                    <a
+                      href={`/articles/${article.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-[4px] border border-border px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground hover:border-primary hover:text-primary"
+                    >
+                      View Article
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <button
+            onClick={loadArticles}
+            disabled={loading}
+            className="mt-5 w-full rounded-[4px] border border-border px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:border-primary hover:text-primary disabled:opacity-50"
+          >
+            Refresh Articles
+          </button>
+        </section>
+      )}
     </main>
   );
 }
-
-function Field({ label, children }: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div style={{ marginBottom: "17px" }}>
-      <label style={{
-        display: "block",
-        marginBottom: "7px",
-        fontSize: "13px",
-        fontWeight: 600,
-        color: "#cbd5e1",
-      }}>
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}
-
-function Stat({ title, value }: { title: string; value: number }) {
-  return (
-    <div style={{
-      background: "#111827",
-      border: "1px solid #263246",
-      borderRadius: "12px",
-      padding: "15px 10px",
-    }}>
-      <p style={{ color: "#94a3b8", fontSize: "12px", margin: 0 }}>
-        {title}
-      </p>
-      <strong style={{ fontSize: "23px" }}>{value}</strong>
-    </div>
-  );
-}
-
-const primaryButton: React.CSSProperties = {
-  padding: "12px 17px",
-  border: 0,
-  borderRadius: "9px",
-  background: "#2563eb",
-  color: "white",
-  fontWeight: 600,
-  cursor: "pointer",
-};
-
-const secondaryButton: React.CSSProperties = {
-  padding: "11px 14px",
-  border: "1px solid #334155",
-  borderRadius: "9px",
-  background: "#172033",
-  color: "white",
-  cursor: "pointer",
-};
-
-const deleteButton: React.CSSProperties = {
-  ...secondaryButton,
-  background: "#7f1d1d",
-  borderColor: "#991b1b",
-};
