@@ -29,26 +29,42 @@ export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 interface ApiNews {
-  id: number;
-  site: string;
-  external_id: string;
-  url: string;
+  id?: number;
   slug: string;
-  category: string;
   title: string;
-  source: string;
-  author: string | null;
-  description: string;
-  full_text: string;
-  published_at: string;
-  modified_at: string | null;
-  source_url: string;
-  image: string | null;
-  created_at: string;
+  category?: string | null;
+  source?: string | null;
+  author?: string | null;
+  description?: string | null;
+  full_text?: string | null;
+  content_json?: unknown;
+  published_at?: string | null;
+  modified_at?: string | null;
+  updated_at?: string | null;
+  source_url?: string | null;
+  url?: string | null;
+  image?: string | null;
+  featured_image?: string | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
+  tags?: unknown;
+  sources_json?: unknown;
+  created_at?: string | null;
+  status?: string;
 }
 
 const DEFAULT_IMAGE = `${SITE_URL}/images/default.jpeg`;
 const ARTICLE_PATH = "/articles";
+
+function parseJsonValue(value: unknown): any {
+  if (typeof value !== "string") return value;
+
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
+}
 
 function normalizeImageUrl(image?: string | null): string {
   if (!image || typeof image !== "string") {
@@ -58,18 +74,101 @@ function normalizeImageUrl(image?: string | null): string {
   try {
     const url = new URL(image);
 
-    if (url.protocol !== "https:") {
-      return DEFAULT_IMAGE;
+    if (["https:", "http:"].includes(url.protocol)) {
+      return url.toString();
     }
 
-    return url.toString();
+    return DEFAULT_IMAGE;
   } catch {
+    if (image.startsWith("/")) {
+      return `${SITE_URL}${image}`;
+    }
+
     return DEFAULT_IMAGE;
   }
 }
 
+function normalizeStringArray(value: unknown): string[] {
+  const parsed = parseJsonValue(value);
+
+  if (Array.isArray(parsed)) {
+    return parsed
+      .map((item) => {
+        if (typeof item === "string") {
+          return item.trim();
+        }
+
+        if (item && typeof item === "object") {
+          const obj = item as Record<string, unknown>;
+          const result =
+            obj.name || obj.title || obj.url || obj.value;
+
+          return typeof result === "string"
+            ? result.trim()
+            : "";
+        }
+
+        return "";
+      })
+      .filter(Boolean);
+  }
+
+  if (typeof parsed === "string" && parsed.trim()) {
+    return parsed
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
+  return [];
+}
+
+function getArticleContent(news: ApiNews): string {
+  if (news.full_text?.trim()) {
+    return news.full_text.trim();
+  }
+
+  const contentData = parseJsonValue(news.content_json);
+
+  if (
+    contentData &&
+    typeof contentData === "object" &&
+    typeof contentData.content === "string"
+  ) {
+    return contentData.content.trim();
+  }
+
+  if (typeof contentData === "string") {
+    return contentData.trim();
+  }
+
+  return news.description?.trim() || "";
+}
+
 function normalizeArticle(news: ApiNews): Article {
-  const content = news.full_text || news.description || "";
+  const content = getArticleContent(news);
+
+  const tags = normalizeStringArray(news.tags);
+  const jsonSources = normalizeStringArray(news.sources_json);
+
+  const image = normalizeImageUrl(
+    news.image || news.featured_image
+  );
+
+  const finalTags = [
+    ...new Set([
+      ...tags,
+      ...(news.category ? [news.category] : []),
+    ]),
+  ];
+
+  const finalSources = [
+    ...new Set([
+      ...jsonSources,
+      ...(news.source_url ? [news.source_url] : []),
+      ...(news.url ? [news.url] : []),
+    ]),
+  ];
 
   return {
     slug: news.slug,
@@ -78,9 +177,12 @@ function normalizeArticle(news: ApiNews): Article {
     content,
     category: news.category || "markets",
     author: news.author || news.source || "Editorial Desk",
-    author_role: news.author ? "Author" : "News Source",
-    published_at: news.published_at,
-    image: normalizeImageUrl(news.image),
+    author_role: news.author ? "Author" : "Editorial Desk",
+    published_at:
+      news.published_at ||
+      news.created_at ||
+      new Date().toISOString(),
+    image,
     image_alt: news.title || "Cryptocurrency news",
     reading_minutes: Math.max(
       1,
@@ -88,10 +190,8 @@ function normalizeArticle(news: ApiNews): Article {
         content.split(/\s+/).filter(Boolean).length / 200
       )
     ),
-    tags: [news.category, news.source].filter(
-      (tag): tag is string => Boolean(tag)
-    ),
-    sources: [news.source_url || news.url].filter(Boolean),
+    tags: finalTags,
+    sources: finalSources,
     featured: false,
     trending_rank: undefined,
     kind: "news",
@@ -134,14 +234,15 @@ function truncateText(value: string, maxLength: number): string {
 
   return `${shortened.slice(
     0,
-    lastSpace > maxLength * 0.65 ? lastSpace : shortened.length
+    lastSpace > maxLength * 0.65
+      ? lastSpace
+      : shortened.length
   ).trimEnd()}…`;
 }
 
 function getSeoTitle(title: string): string {
   const brand = " ";
   const maxHeadlineLength = 60 - brand.length;
-
   const cleanTitle = cleanText(title);
 
   if (cleanTitle.length > maxHeadlineLength) {
@@ -151,9 +252,11 @@ function getSeoTitle(title: string): string {
   return `${cleanTitle}${brand}`;
 }
 
-function getSeoDescription(description: string, title: string): string {
+function getSeoDescription(
+  description: string,
+  title: string
+): string {
   const content = cleanText(description || title);
-
   return truncateText(content, 155);
 }
 
@@ -163,7 +266,7 @@ function absoluteImageUrl(image: string): string {
     : `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`;
 }
 
-// Dynamic SEO metadata
+// SEO metadata
 export async function generateMetadata({
   params,
 }: {
@@ -173,9 +276,9 @@ export async function generateMetadata({
 
   const article = (await getArticleBySlug(slug)) as ApiNews | null;
 
-  if (!article) {
+  if (!article || article.status === "draft") {
     return {
-      title: "Article Not Found ",
+      title: "Article Not Found",
       robots: {
         index: false,
         follow: true,
@@ -185,14 +288,18 @@ export async function generateMetadata({
 
   const url = `${SITE_URL}${ARTICLE_PATH}/${article.slug}`;
 
-  const title = getSeoTitle(article.title);
+  const title = getSeoTitle(
+    article.meta_title?.trim() || article.title
+  );
 
   const description = getSeoDescription(
-    article.description,
+    article.meta_description || article.description || "",
     article.title
   );
 
-  const image = normalizeImageUrl(article.image);
+  const image = normalizeImageUrl(
+    article.image || article.featured_image
+  );
 
   return {
     title,
@@ -220,9 +327,12 @@ export async function generateMetadata({
       url,
       siteName: "CryptoNestNews",
       type: "article",
-      publishedTime: article.published_at,
-      ...(article.modified_at
-        ? { modifiedTime: article.modified_at }
+      publishedTime: article.published_at || undefined,
+      ...(article.modified_at || article.updated_at
+        ? {
+            modifiedTime:
+              article.modified_at || article.updated_at,
+          }
         : {}),
       images: [
         {
@@ -401,57 +511,24 @@ export default async function ArticlePage({
 
   const newsData = (await getArticleBySlug(slug)) as ApiNews | null;
 
-  if (!newsData) notFound();
+  if (!newsData || newsData.status === "draft") {
+    notFound();
+  }
 
   const article = normalizeArticle(newsData);
 
-  // Fetch sidebar and related content
   const [headlines, headlineNews] = await Promise.all([
     getarticles(1, 20),
     getHeadlines(1, 20),
   ]);
 
-  const latestArticles: Article[] = headlines.map((item) =>
-    normalizeArticle({
-      id: 0,
-      site: "",
-      external_id: "",
-      url: "",
-      slug: item.slug,
-      category: item.category || "markets",
-      title: item.title,
-      source: item.source || "",
-      author: null,
-      description: item.description || "",
-      full_text: item.full_text || "",
-      published_at: item.published_at,
-      modified_at: null,
-      source_url: "",
-      image: item.image || null,
-      created_at: item.published_at,
-    })
-  );
+  const latestArticles: Article[] = (
+    headlines || []
+  ).map((item) => normalizeArticle(item as ApiNews));
 
-  const latestNews: Article[] = headlineNews.map((item) =>
-    normalizeArticle({
-      id: 0,
-      site: "",
-      external_id: "",
-      url: "",
-      slug: item.slug,
-      category: item.category || "markets",
-      title: item.title,
-      source: item.source || "",
-      author: null,
-      description: item.description || "",
-      full_text: item.full_text || "",
-      published_at: item.published_at,
-      modified_at: null,
-      source_url: "",
-      image: item.image || null,
-      created_at: item.published_at,
-    })
-  );
+  const latestNews: Article[] = (
+    headlineNews || []
+  ).map((item) => normalizeArticle(item as ApiNews));
 
   const otherArticles = latestArticles.filter(
     (item) => item.slug !== article.slug
@@ -480,11 +557,10 @@ export default async function ArticlePage({
   const blocks = parseContent(article.content || "");
 
   const url = `${SITE_URL}${ARTICLE_PATH}/${article.slug}`;
-
   const image = absoluteImageUrl(article.image);
 
   const description = getSeoDescription(
-    article.excerpt,
+    newsData.meta_description || article.excerpt,
     article.title
   );
 
@@ -499,11 +575,9 @@ export default async function ArticlePage({
       )
     : [];
 
-  // Article structured data
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-
     "@id": `${url}#article`,
 
     headline: article.title,
@@ -520,7 +594,9 @@ export default async function ArticlePage({
 
     datePublished: newsData.published_at,
     dateModified:
-      newsData.modified_at || newsData.published_at,
+      newsData.modified_at ||
+      newsData.updated_at ||
+      newsData.published_at,
 
     articleSection: categoryName(article.category),
 
@@ -534,7 +610,9 @@ export default async function ArticlePage({
       : {
           author: {
             "@type": "Organization",
-            name: "CryptoNestNews Editorial Desk",
+            name:
+              newsData.source ||
+              "CryptoNestNews Editorial Desk",
           },
         }),
 
@@ -561,7 +639,6 @@ export default async function ArticlePage({
       : {}),
   };
 
-  // Breadcrumb structured data
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 
-const API = "https://www.crytponews.fun/mobile";
+const API = "https://www.crytponews.fun/mobile-api";
 
 type Article = {
   id: number;
