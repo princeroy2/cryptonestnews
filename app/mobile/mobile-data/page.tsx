@@ -303,7 +303,7 @@ export default function MobileArticlePage() {
     try {
       await request("/auth/login", {
         method: "POST",
-        body: JSON.stringify({ login_key: loginKey }),
+        body: JSON.stringify({ key: loginKey }),
       });
 
       setLoggedIn(true);
